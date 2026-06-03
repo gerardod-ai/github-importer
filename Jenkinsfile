@@ -1,5 +1,11 @@
 pipeline {
     agent any 
+    
+    environment {
+        // Vincula de forma explícita las rutas de .NET al entorno de ejecución
+        DOTNET_ROOT = '/usr/share/dotnet'
+        PATH = "${env.DOTNET_ROOT}:${env.PATH}"
+    }
 
     stages {
         stage('Build') {
